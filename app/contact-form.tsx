@@ -24,7 +24,7 @@ export default function ContactForm({ ready = false }: { ready?: boolean }) {
   }
   return <form className="contact-form" onSubmit={submit} aria-busy={pending}>
     <label htmlFor="email">Je e-mailadres</label><input id="email" name="email" type="email" autoComplete="email" placeholder="jij@voorbeeld.nl" required maxLength={254} />
-    <label htmlFor="message">Je bericht</label><textarea id="message" name="message" placeholder="Vertel iets over je dier en je wensen, of stel je vraag…" required maxLength={5000} rows={5} />
+    <label htmlFor="message">Je bericht</label><textarea id="message" name="message" placeholder="Vertel iets over je hond of puppy en je wensen, of stel je vraag…" required maxLength={5000} rows={5} />
     <div className="honeypot" aria-hidden="true"><label htmlFor="website">Laat dit veld leeg</label><input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
     <p className="privacy-note">Je gegevens worden gebruikt om je bericht te beantwoorden.</p>
     <button className="button" type="submit" disabled={pending}>{pending ? "Bezig met versturen…" : "Verzenden"}</button>

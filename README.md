@@ -1,6 +1,6 @@
 # Schräder Fotografie
 
-Nederlandstalige fotografiepagina voor honden en andere dieren in regio Eindhoven.
+Nederlandstalige fotografiepagina voor honden en puppy’s in regio Eindhoven.
 Gebouwd met de Sites Vinext-starter (React, Cloudflare Workers), zonder database.
 
 ## Lokaal
