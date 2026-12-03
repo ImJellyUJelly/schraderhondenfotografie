@@ -1,6 +1,5 @@
 import { Aperture, PawPrint, Sun, Leaf } from "lucide-react";
 import ContactForm from "./contact-form";
-import DogNose from "../components/dog-nose";
 import { photos } from "../lib/photos";
 import { siteConfig } from "../lib/site-config";
 
@@ -26,7 +25,7 @@ export default function Home() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     <a className="skip-link" href="#inhoud">Ga naar inhoud</a>
-    <header className="header"><a className="brand" href="#" aria-label="Schräder Fotografie, begin van de pagina"><DogNose /><span>Schräder<small>FOTOGRAFIE</small></span></a><nav aria-label="Hoofdnavigatie"><a href="#portfolio">Mijn werk</a><a href="#fotoshoot">De fotoshoot</a><a className="nav-contact" href="#contact">Even kennismaken</a></nav></header>
+    <header className="header"><a className="brand" href="#" aria-label="Schräder Fotografie, begin van de pagina"><span>Schräder<small>FOTOGRAFIE</small></span></a><nav aria-label="Hoofdnavigatie"><a href="#portfolio">Mijn werk</a><a href="#fotoshoot">De fotoshoot</a><a className="nav-contact" href="#contact">Even kennismaken</a></nav></header>
     <main id="inhoud">
       <section className="hero section-wrap" aria-labelledby="hero-title">
         <div className="hero-copy"><p className="eyebrow"><span />Voor de liefste eigenwijsjes</p><h1 id="hero-title">Een foto van jouw hond.<br /><em>Een herinnering voor jou.</em></h1><p className="hero-description">Die trouwe blik. Dat scheve koppie. Precies zoals jouw hond is, vastgelegd om te bewaren.</p><a className="button" href="#contact">Vraag een fotoshoot aan</a><div className="hero-footnote"><PawPrint size={19} strokeWidth={1.5} /><span>Voor honden en andere geliefde dieren</span></div></div>
