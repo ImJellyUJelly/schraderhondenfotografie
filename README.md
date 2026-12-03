@@ -1,0 +1,80 @@
+# Schräder Fotografie
+
+Nederlandstalige fotografiepagina voor honden en andere dieren in regio Eindhoven.
+Gebouwd met de Sites Vinext-starter (React, Cloudflare Workers), zonder database.
+
+## Lokaal
+
+- `npm run dev` start de preview.
+- `node --test tests/contact.test.mjs` controleert de mailafhandeling met een gesimuleerde mailprovider.
+- `npx tsc --noEmit` controleert types.
+- `npm run build` bouwt de Worker en clientassets.
+
+## Foto’s toevoegen
+
+Plaats eigen foto’s in `public/photos/` en vul de vier items in `lib/photos.ts` in:
+het eerste is de openingsfoto, de overige drie vormen de galerij. Voeg feitelijke
+alt-teksten toe die beschrijven wat op de foto staat. Lever WebP/AVIF-bestanden in
+passende resoluties; het ontwerp reserveert afbeeldingsruimte om verschuivingen
+te beperken. Pas na het toevoegen de tijdelijke galerijtekst aan. Gebruik alleen
+foto’s waarvoor publicatierechten en eventuele toestemming geregeld zijn.
+
+## Mail activeren
+
+Het formulier heeft twee zichtbare velden en stuurt JSON naar `POST /api/contact`.
+De backend controleert invoer en stuurt via de HTTPS-API van Resend naar
+`jelleschrader@gmail.com`. Het klantadres staat in `reply_to`; de afzender blijft
+het geverifieerde bedrijfsadres. Aanvragen worden niet in een eigen database
+bewaard en niet gelogd. Resend en de mailbox verwerken de berichten wel.
+
+Stel via de native Sites-omgeving `RESEND_API_KEY` en `MAIL_FROM` in.
+Verifieer hiervoor een eigen domein bij Resend. Zet echte sleutels nooit in broncode.
+De melding over niet-geactiveerde mail verdwijnt wanneer beide waarden zijn gezet.
+Bij ontbrekende configuratie geeft de API status 503 en nooit een valse bevestiging.
+Test daarna daadwerkelijke ontvangst én beantwoorden vanuit de inbox.
+
+Spamremming: verborgen valveld, same-origin controle, beperkte berichtgrootte en
+maximaal vijf pogingen per minuut per IP per Worker-isolate. Deze geheugenteller
+is best effort: meerdere isolates delen geen teller. Bij merkbare spam is een
+gedeelde limiet of aanvullende botcontrole nodig. Geen zichtbare captcha in v1.
+Een storing tijdens verzending kan een onzekere uitkomst geven; controleer de
+inbox voordat dezelfde aanvraag handmatig opnieuw wordt verzonden.
+
+## SEO en publieke lancering
+
+De preview is privé en heeft standaard `noindex, nofollow`; robots.txt blokkeert
+crawlers en de sitemap is nog niet beschikbaar. De pagina heeft Nederlandse HTML,
+een lokale titel en metabeschrijving, Open Graph en Organization/Service JSON-LD.
+Zonder bevestigd bedrijfsadres claimen we geen LocalBusiness-rich-resultgegevens.
+
+Voor publieke lancering:
+
+1. Voeg eigen foto’s en bijbehorende alt-teksten toe.
+2. Koppel het definitieve domein en maak de website publiek toegankelijk.
+3. Activeer mail en controleer ontvangst en beantwoorden.
+4. Stel `SITE_PUBLIC_URL` in op de definitieve HTTPS-origin zonder afsluitende slash.
+5. Zet `SITE_INDEXABLE=true`; dit activeert indexeerbare metadata, canonical,
+   robots.txt en de sitemap met één URL.
+6. Controleer de publieke pagina in Google Search Console en dien `/sitemap.xml` in.
+
+Geen analytics, trackers, betalingen of boekingsagenda toegevoegd. Lokale
+vindbaarheid buiten de website kan later worden ondersteund met een Google
+Bedrijfsprofiel met dezelfde naam en hetzelfde werkgebied. Zoekposities zijn niet
+garant te stellen met alleen technische SEO.
+
+## Handmatige acceptatie
+
+Controleer op desktop en telefoon: geen horizontale scroll, leesbare koppen,
+zichtbare focus, werkende sectielinks en twee zichtbare formuliervelden. Probeer
+lege/ongeldige velden, een normale verzending en een netwerkfout. Controleer dat
+bij fouten de tekst behouden blijft en tijdens verzending geen tweede klik wordt
+verwerkt. Controleer na livegang dat robots/canonical/sitemap de publieke URL gebruiken.
+
+## Werkwijze
+
+Automatiseringsevaluatie: nieuwe agent niet nuttig; nieuwe skill niet nuttig.
+Deze eenmalige bouw rechtvaardigt geen extra onderhoud. Bij nieuwe wijzigingen
+worden bestaande Sites-tools en lokale build/type-/mailtests gebruikt binnen deze
+projectmap. Er worden geen terugkerende taken of automatische publicaties buiten
+expliciet websitewerk ingesteld. De eigenaar beoordeelt het ontwerp, de selectie
+van foto’s en de uiteindelijke publieke bedrijfsgegevens.
