@@ -15,11 +15,11 @@ export default function ContactForm({ ready = false }: { ready?: boolean }) {
     try {
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)), signal: AbortSignal.timeout(15000) });
       const result = await response.json() as { error?: string; ok?: boolean };
-      if (!response.ok || result.ok !== true) throw new Error(result.error || "Versturen lukt nu niet. Probeer het later opnieuw of mail me rechtstreeks.");
+      if (!response.ok || result.ok !== true) throw new Error(result.error || "Versturen lukt nu niet. Probeer het later opnieuw.");
       setStatus({ ok: true, message: "Bedankt! Je bericht is verstuurd. Ik mail je terug." });
       form.reset();
     } catch (error) {
-      setStatus({ ok: false, message: error instanceof Error && error.name !== "TimeoutError" && error.name !== "TypeError" ? error.message : "Versturen lukt nu niet. Probeer het later opnieuw of mail me rechtstreeks." });
+      setStatus({ ok: false, message: error instanceof Error && error.name !== "TimeoutError" && error.name !== "TypeError" ? error.message : "Versturen lukt nu niet. Probeer het later opnieuw." });
     } finally { sending.current = false; setPending(false); }
   }
   return <form className="contact-form" onSubmit={submit} aria-busy={pending}>

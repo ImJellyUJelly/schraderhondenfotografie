@@ -29,6 +29,7 @@ bewaard en niet gelogd. Resend en de mailbox verwerken de berichten wel.
 
 Stel via de native Sites-omgeving `RESEND_API_KEY` en `MAIL_FROM` in.
 Verifieer hiervoor een eigen domein bij Resend. Zet echte sleutels nooit in broncode.
+Het ontvangstadres staat uitsluitend in de backend en wordt niet getoond in de pagina, metadata of API-foutmeldingen.
 De melding over niet-geactiveerde mail verdwijnt wanneer beide waarden zijn gezet.
 Bij ontbrekende configuratie geeft de API status 503 en nooit een valse bevestiging.
 Test daarna daadwerkelijke ontvangst én beantwoorden vanuit de inbox.

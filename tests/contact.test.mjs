@@ -25,7 +25,9 @@ test('empty, invalid, oversized and spam submissions never send', async () => {
 });
 test('missing config fails honestly, cross-origin and oversized body are refused', async () => {
   const handler = createContactHandler({ fetcher: async () => { throw new Error('must not send'); } });
-  assert.equal((await handler(request(), {})).status, 503);
+  const unavailable = await handler(request(), {});
+  assert.equal(unavailable.status, 503);
+  assert.doesNotMatch(await unavailable.text(), /jelleschrader@gmail\.com|mailto:/);
   assert.equal((await handler(request(input, { origin: 'https://evil.example' }), config)).status, 403);
   assert.equal((await handler(request(input, { 'content-type': 'text/plain' }), config)).status, 415);
   assert.equal((await handler(request({ ...input, message: 'x'.repeat(25000) }), config)).status, 413);
