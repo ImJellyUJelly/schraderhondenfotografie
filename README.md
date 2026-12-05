@@ -20,7 +20,7 @@ Plaats eigen foto’s in `public/photos/` en vul `lib/photos.ts` in:
 Voeg feitelijke alt-teksten toe die beschrijven wat op de foto staat. Lever WebP/AVIF
 in passende resoluties. De openingsfoto’s vullen het vak met `object-fit: cover`;
 controleer na toevoegen dat het koppie goed in beeld blijft. Alle vakken hebben
-rechte hoeken. Gebruik alleen eigen foto’s met de benodigde publicatierechten.
+subtiel afgeronde hoeken (12 px). Gebruik alleen eigen foto’s met de benodigde publicatierechten.
 
 De openingsfoto wisselt iedere vijf seconden met een overvloeiing van 600 ms.
 Selectieknoppen kiezen een foto en pauzeren het automatisch wisselen. Er is een
