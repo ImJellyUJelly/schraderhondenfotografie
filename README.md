@@ -12,12 +12,22 @@ Gebouwd met de Sites Vinext-starter (React, Cloudflare Workers), zonder database
 
 ## Foto’s toevoegen
 
-Plaats eigen foto’s in `public/photos/` en vul de vier items in `lib/photos.ts` in:
-het eerste is de openingsfoto, de overige drie vormen de galerij. Voeg feitelijke
-alt-teksten toe die beschrijven wat op de foto staat. Lever WebP/AVIF-bestanden in
-passende resoluties; het ontwerp reserveert afbeeldingsruimte om verschuivingen
-te beperken. Pas na het toevoegen de tijdelijke galerijtekst aan. Gebruik alleen
-foto’s waarvoor publicatierechten en eventuele toestemming geregeld zijn.
+Plaats eigen foto’s in `public/photos/` en vul `lib/photos.ts` in:
+
+- `heroPhotos`: drie liggende openingsfoto’s (verhouding 3:2, bijvoorbeeld 1500 × 1000 pixels).
+- `galleryPhotos`: drie onafhankelijke galerijfoto’s in de bestaande indeling.
+
+Voeg feitelijke alt-teksten toe die beschrijven wat op de foto staat. Lever WebP/AVIF
+in passende resoluties. De openingsfoto’s vullen het vak met `object-fit: cover`;
+controleer na toevoegen dat het koppie goed in beeld blijft. Alle vakken hebben
+rechte hoeken. Gebruik alleen eigen foto’s met de benodigde publicatierechten.
+
+De openingsfoto wisselt iedere vijf seconden met een overvloeiing van 600 ms.
+Selectieknoppen kiezen een foto en pauzeren het automatisch wisselen. Er is een
+aparte pauze-/afspeelknop. Aanwijzen, toetsenbordfocus en een verborgen browsertab
+pauzeren de timer. Bij minder-bewegingvoorkeur wisselen beelden alleen handmatig.
+Lege en onbereikbare beelden worden overgeslagen: zonder beelden verschijnt het
+fotovak, met één beeld worden geen wisselknoppen getoond.
 
 ## Mail activeren
 

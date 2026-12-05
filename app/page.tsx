@@ -1,16 +1,14 @@
-import { Aperture, PawPrint, Sun, Leaf } from "lucide-react";
+import { PawPrint, Sun, Leaf } from "lucide-react";
 import ContactForm from "./contact-form";
-import { photos } from "../lib/photos";
+import { galleryPhotos, heroPhotos } from "../lib/photos";
+import HeroSlideshow from "../components/hero-slideshow";
+import PhotoPlaceholder from "../components/photo-placeholder";
 import { siteConfig } from "../lib/site-config";
 
-function Photo({ index, hero = false }: { index: number; hero?: boolean }) {
-  const photo = photos[index];
-  return <div className={`photo-space ${hero ? "hero-photo" : `gallery-photo photo-${index}`}`}>
-    {photo.src ? <img src={photo.src} alt={photo.alt} width={hero ? 1400 : 900} height={hero ? 1600 : 1100} loading={hero ? "eager" : "lazy"} fetchPriority={hero ? "high" : "auto"} /> : <>
-      <div className="placeholder-art" aria-hidden="true"><div className="sun-disc" /><div className="hill hill-back" /><div className="hill hill-front" /><PawPrint className="placeholder-paw" strokeWidth={0.8} /></div>
-      <div className="photo-placeholder"><Aperture size={28} strokeWidth={1} /><span>{hero ? "Ruimte voor jouw favoriete foto" : "Jouw foto komt hier"}</span><small>{hero ? "Een eerste blik op de sfeer" : "Eigen werk · binnenkort"}</small></div>
-    </>}
-    {hero && <span className="photo-tag">Buiten. Samen. Helemaal zichzelf.</span>}
+function Photo({ index }: { index: number }) {
+  const photo = galleryPhotos[index];
+  return <div className={`photo-space gallery-photo photo-${index + 1}`}>
+    {photo.src ? <img src={photo.src} alt={photo.alt} width={900} height={1100} loading="lazy" /> : <PhotoPlaceholder />}
   </div>;
 }
 
@@ -29,10 +27,10 @@ export default function Home() {
     <main id="inhoud">
       <section className="hero section-wrap" aria-labelledby="hero-title">
         <div className="hero-copy"><p className="eyebrow"><span />Voor de liefste eigenwijsjes</p><h1 id="hero-title">Jouw beste vriend<br /><em>voor altijd.</em></h1><p className="hero-description">Die trouwe blik. Dat scheve koppie. Precies zoals jouw hond is.</p><a className="button" href="#contact">Vraag een fotoshoot aan</a><div className="hero-footnote"><PawPrint size={19} strokeWidth={1.5} /><span>Voor honden en puppy’s</span></div></div>
-        <div className="hero-visual"><Photo index={0} hero /><span className="hand-note">Jouw maatje, op z’n mooist.</span></div>
+        <div className="hero-visual"><HeroSlideshow photos={heroPhotos} /><span className="hand-note">Jouw maatje, op z’n mooist.</span></div>
       </section>
       <div className="word-strip" aria-hidden="true"><span>Een natte neus</span><span className="strip-star">✳</span><span>Een eigen karakter</span><span className="strip-star">✳</span><span>Een blijvende herinnering</span></div>
-      <section className="portfolio section-wrap" id="portfolio" aria-labelledby="portfolio-title"><div className="section-heading"><div><p className="eyebrow">eerdere hondjes</p><h2 id="portfolio-title">Kleine momenten.<br /><em>Groot gevoel.</em></h2></div></div><div className="gallery"><Photo index={1} /><Photo index={2} /><Photo index={3} /></div></section>
+      <section className="portfolio section-wrap" id="portfolio" aria-labelledby="portfolio-title"><div className="section-heading"><div><p className="eyebrow">eerdere hondjes</p><h2 id="portfolio-title">Kleine momenten.<br /><em>Groot gevoel.</em></h2></div></div><div className="gallery"><Photo index={0} /><Photo index={1} /><Photo index={2} /></div></section>
       <section className="shoot-section" id="fotoshoot" aria-labelledby="shoot-title"><div className="shoot-inner section-wrap"><div className="shoot-intro"><p className="eyebrow">De fotoshoot</p><h2 id="shoot-title">Alle ruimte om<br /><em>zichzelf te zijn.</em></h2><p>Een fotoshoot voor jouw hond of puppy in regio Eindhoven. Vertel me wie jouw maatje is en wat je voor ogen hebt. Samen stemmen we de locatie, datum en prijs af.</p><a className="text-link" href="#contact">Vertel me over jouw hond</a></div><div className="shoot-details"><article><Sun strokeWidth={1.2} /><div><h3>Een plek die bij jullie past</h3><p>We bespreken waar jouw hond zich prettig voelt.</p></div></article><article><PawPrint strokeWidth={1.2} /><div><h3>Jouw hond als middelpunt</h3><p>Speels, nieuwsgierig of juist een beetje verlegen.</p></div></article><article><Leaf strokeWidth={1.2} /><div><h3>Samen afstemmen</h3><p>Je wensen, de mogelijkheden en de prijs bespreken we vooraf.</p></div></article></div></div></section>
       <section className="contact section-wrap" id="contact" aria-labelledby="contact-title"><div className="contact-copy"><p className="eyebrow">Laten we kennismaken</p><h2 id="contact-title">Een mooie foto<br />begint met <em>hallo.</em></h2><p>Laat een berichtje achter. Ik mail je terug.</p><span className="location">Schräder Fotografie · Regio Eindhoven</span></div><ContactForm ready={config.mailReady} /></section>
     </main>
