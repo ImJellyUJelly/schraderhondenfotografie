@@ -14,8 +14,9 @@ Gebouwd met de Sites Vinext-starter (React, Cloudflare Workers), zonder database
 
 Plaats eigen foto’s in `public/photos/` en vul `lib/photos.ts` in:
 
-- `heroPhotos`: drie liggende openingsfoto’s (verhouding 3:2, bijvoorbeeld 1500 × 1000 pixels).
-- `galleryPhotos`: drie onafhankelijke galerijfoto’s in de bestaande indeling.
+`heroPhotos` bevat de twee foto’s van Baloe voor de openingscarousel. Een derde
+foto kan later worden toegevoegd. Het vak heeft verhouding 3:2; aanbevolen formaat
+is ongeveer 1500 × 1000 pixels. De eerdere galerij met drie fotovakken is verwijderd.
 
 Voeg feitelijke alt-teksten toe die beschrijven wat op de foto staat. Lever WebP/AVIF
 in passende resoluties. De openingsfoto’s vullen het vak met `object-fit: cover`;
