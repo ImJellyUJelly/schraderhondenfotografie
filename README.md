@@ -27,8 +27,9 @@ De openingsfoto wisselt iedere vijf seconden met een overvloeiing van 600 ms.
 Er zijn geen zichtbare bedieningsknoppen of fotopuntjes. Aanwijzen en een verborgen
 browsertab pauzeren de timer. Bij minder-bewegingvoorkeur blijft het eerste beeld
 staan. Lege en onbereikbare beelden worden overgeslagen: zonder beelden verschijnt
-het fotovak, met één beeld blijft de carousel stil. De hoofdkop staat op een licht,
-halfdoorzichtig vlak over de foto; de aanvraagknop staat eronder.
+het fotovak, met één beeld blijft de carousel stil. De hoofdkop staat linksboven op de foto, met afstand tot de randen en een
+zeer transparante achtergrond (16% dekking). Witte letters met een tekstschaduw
+houden de kop leesbaar; de aanvraagknop staat eronder.
 
 ## Mail activeren
 
