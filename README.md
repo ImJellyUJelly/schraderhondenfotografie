@@ -15,8 +15,8 @@ Gebouwd met de Sites Vinext-starter (React, Cloudflare Workers), zonder database
 Plaats eigen foto’s in `public/photos/` en vul `lib/photos.ts` in:
 
 `heroPhotos` bevat de twee foto’s van Baloe voor de openingscarousel. Een derde
-foto kan later worden toegevoegd. Het vak heeft verhouding 3:2; aanbevolen formaat
-is ongeveer 1500 × 1000 pixels. De eerdere galerij met drie fotovakken is verwijderd.
+foto kan later worden toegevoegd. Het brede openingsvak heeft op desktop verhouding 16:9 en op mobiel 4:5.
+Gebruik liggende foto’s en controleer de uitsnede; `position` stelt het focuspunt in. De eerdere galerij met drie fotovakken is verwijderd.
 
 Voeg feitelijke alt-teksten toe die beschrijven wat op de foto staat. Lever WebP/AVIF
 in passende resoluties. De openingsfoto’s vullen het vak met `object-fit: cover`;
@@ -24,11 +24,11 @@ controleer na toevoegen dat het koppie goed in beeld blijft. Alle vakken hebben
 subtiel afgeronde hoeken (12 px). Gebruik alleen eigen foto’s met de benodigde publicatierechten.
 
 De openingsfoto wisselt iedere vijf seconden met een overvloeiing van 600 ms.
-Selectieknoppen kiezen een foto en pauzeren het automatisch wisselen. Er is een
-aparte pauze-/afspeelknop. Aanwijzen, toetsenbordfocus en een verborgen browsertab
-pauzeren de timer. Bij minder-bewegingvoorkeur wisselen beelden alleen handmatig.
-Lege en onbereikbare beelden worden overgeslagen: zonder beelden verschijnt het
-fotovak, met één beeld worden geen wisselknoppen getoond.
+Er zijn geen zichtbare bedieningsknoppen of fotopuntjes. Aanwijzen en een verborgen
+browsertab pauzeren de timer. Bij minder-bewegingvoorkeur blijft het eerste beeld
+staan. Lege en onbereikbare beelden worden overgeslagen: zonder beelden verschijnt
+het fotovak, met één beeld blijft de carousel stil. De hoofdkop staat op een licht,
+halfdoorzichtig vlak over de foto; de aanvraagknop staat eronder.
 
 ## Mail activeren
 
