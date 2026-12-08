@@ -31,7 +31,7 @@
 .hero-visual{position:relative;min-width:0;scroll-margin-top:24px}
 .hero-slideshow{min-width:0}
 .hero-photo{width:100%;aspect-ratio:16/9;min-height:360px}
-.hero-caption{position:absolute;left:4%;top:5%;z-index:3;max-width:min(660px,48%);padding:24px 32px;background:rgba(251,252,248,.16);border:0;border-radius:8px;pointer-events:none}
+.hero-caption{position:absolute;left:4%;top:5%;z-index:3;max-width:min(660px,48%);padding:24px 32px;background:transparent;border:0;pointer-events:none}
 .hero-caption h1{font-size:clamp(2.5rem,4.9vw,5.25rem);line-height:1.04;letter-spacing:-.045em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7),0 1px 3px rgba(0,0,0,.65)}
 .hero-caption em{color:inherit}
 .hero-action{display:flex;justify-content:center;padding:30px 0 34px}
