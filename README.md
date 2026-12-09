@@ -41,9 +41,11 @@ buildopdracht `npm run build:netlify`, publicatiemap `.next` en Node.js 22 gebru
 De automatische Next.js-adapter verzorgt de serverfuncties. Publiceer niet de oude
 Cloudflare-map `dist`. Nieuwe pushes naar `main` worden na koppeling automatisch gedeployed.
 
-Voeg bij Domain management `www.schraderfotografie.nl` toe als primair domein,
-plus `schraderfotografie.nl`. Neem de DNS-records over die Netlify voor deze site
-opgeeft en wacht tot HTTPS is uitgegeven. Het domein zonder www verwijst door naar www.
+Voeg bij Domain management `schraderfotografie.nl` toe als primair domein,
+plus `www.schraderfotografie.nl`. Neem de DNS-records over die Netlify voor deze site
+opgeeft en wacht tot HTTPS is uitgegeven. Netlify stuurt www automatisch door naar het
+primaire domein; voeg in `netlify.toml` geen eigen domeinredirect toe, want die
+veroorzaakt een redirect-lus.
 `netlify.toml` activeert indexering uitsluitend voor productie; branch- en PR-previews blijven noindex.
 Controleer na koppeling `/robots.txt`, `/sitemap.xml` en de canonical op het echte domein.
 
@@ -99,8 +101,8 @@ Voor publieke lancering:
 1. Voeg eigen foto’s en bijbehorende alt-teksten toe.
 2. Koppel het definitieve domein en maak de website publiek toegankelijk.
 3. Activeer mail en controleer ontvangst en beantwoorden.
-4. Stel `SITE_PUBLIC_URL=https://www.schraderfotografie.nl` in als definitieve HTTPS-origin.
-   Gebruik www als primaire host en stuur het domein zonder www hier met een 301-redirect naartoe.
+4. Stel `SITE_PUBLIC_URL=https://schraderfotografie.nl` in als definitieve HTTPS-origin.
+   Deze moet gelijk zijn aan het primaire domein in Netlify; www wordt automatisch doorgestuurd.
 5. Zet `SITE_INDEXABLE=true`; dit activeert indexeerbare metadata, canonical,
    robots.txt en de sitemap met één URL.
 6. Controleer de publieke pagina in Google Search Console en dien `/sitemap.xml` in.
@@ -137,7 +139,7 @@ puppyfotografie en Eindhoven. Alleen bevestigde bedrijfsgegevens worden opgenome
 geen verzonnen adres, prijzen, openingstijden of recensies, en geen publiek mailadres.
 
 De definitieve website wordt door de eigenaar via Netlify op
-`https://www.schraderfotografie.nl/` geplaatst. Activeer daar indexering en controleer
+`https://schraderfotografie.nl/` geplaatst. Activeer daar indexering en controleer
 de live canonical, robots.txt en sitemap. Verifieer het domein in Google Search
 Console en dien `/sitemap.xml` in. De ChatGPT Sites-preview blijft privé en noindex.
 De aparte Next.js-build en `netlify.toml` verzorgen de Netlify-runtime. De Sites-build blijft beschikbaar voor de private preview.

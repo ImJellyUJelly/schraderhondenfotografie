@@ -4,7 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  SITE_PUBLIC_URL = "https://www.schraderfotografie.nl"
+  SITE_PUBLIC_URL = "https://schraderfotografie.nl"
 
 [context.production.environment]
   SITE_INDEXABLE = "true"
@@ -14,9 +14,3 @@
 
 [context.branch-deploy.environment]
   SITE_INDEXABLE = "false"
-
-[[redirects]]
-  from = "https://schraderfotografie.nl/*"
-  to = "https://www.schraderfotografie.nl/:splat"
-  status = 301
-  force = true
