@@ -1,11 +1,14 @@
 # Schräder Fotografie
 
 Nederlandstalige fotografiepagina voor honden en puppy’s in regio Eindhoven.
-Gebouwd met de Sites Vinext-starter (React, Cloudflare Workers), zonder database.
+Gebouwd met React en Next.js voor Netlify, zonder eigen database. De oorspronkelijke Sites/Vinext-preview blijft beschikbaar.
 
 ## Lokaal
 
-- `npm run dev` start de preview.
+- `npm run dev:netlify` start Next.js lokaal. Netlify Forms verwerkt alleen berichten op Netlify.
+- `npm run build:netlify` bouwt de Netlify-versie; `npm run start:netlify` start die lokaal.
+- `npm test` en `npm run typecheck` controleren de code.
+- `npm run dev` start de oorspronkelijke Sites-preview.
 - `node --test tests/contact.test.mjs` controleert de mailafhandeling met een gesimuleerde mailprovider.
 - `npx tsc --noEmit` controleert types.
 - `npm run build` bouwt de Worker en clientassets.
@@ -30,7 +33,37 @@ staan. Lege en onbereikbare beelden worden overgeslagen: zonder beelden verschij
 het fotovak, met één beeld blijft de carousel stil. De hoofdkop staat linksboven op de foto, met afstand tot de randen en zonder
 achtergrondvlak. Witte letters met een tekstschaduw houden de kop leesbaar; de aanvraagknop staat eronder.
 
-## Mail activeren
+## Publiceren via Netlify
+
+Importeer de private GitHub-repository in Netlify via **Add new project → Import an existing project → GitHub**.
+Selecteer branch `main`; de projectroot bevat `netlify.toml`. Laat Netlify de
+buildopdracht `npm run build:netlify`, publicatiemap `.next` en Node.js 22 gebruiken.
+De automatische Next.js-adapter verzorgt de serverfuncties. Publiceer niet de oude
+Cloudflare-map `dist`. Nieuwe pushes naar `main` worden na koppeling automatisch gedeployed.
+
+Voeg bij Domain management `www.schraderfotografie.nl` toe als primair domein,
+plus `schraderfotografie.nl`. Neem de DNS-records over die Netlify voor deze site
+opgeeft en wacht tot HTTPS is uitgegeven. Het domein zonder www verwijst door naar www.
+`netlify.toml` activeert indexering uitsluitend voor productie; branch- en PR-previews blijven noindex.
+Controleer na koppeling `/robots.txt`, `/sitemap.xml` en de canonical op het echte domein.
+
+## Netlify Forms activeren
+
+De Netlify-build gebruikt ingebouwde Netlify Forms. Schakel formulierdetectie in
+bij Forms en deploy opnieuw als Netlify daarom vraagt. `public/__forms.html`
+registreert de velden; het zichtbare formulier verstuurt daarheen met een POST.
+Er zijn twee zichtbare velden en een verborgen spamval. Er is geen aparte maildienst nodig.
+
+Voeg onder Forms → Submission notifications een e-mailmelding toe naar
+`jelleschrader@gmail.com` en bevestig het adres als Netlify dat vraagt. Het adres
+staat niet in de publieke pagina. De melding komt van Netlify; het veld `email`
+zorgt dat beantwoorden naar de bezoeker gaat. Aanvragen worden ook bij Netlify
+bewaard. Controleer voor livegang een echte aanvraag, ontvangst en beantwoorden.
+Formuliergebruik valt onder de limieten van het gekozen Netlify-abonnement.
+
+## Optionele bestaande mailkoppeling
+
+Met `CONTACT_MODE=email` blijft de oorspronkelijke backend beschikbaar.
 
 Het formulier heeft twee zichtbare velden en stuurt JSON naar `POST /api/contact`.
 De backend controleert invoer en stuurt via de HTTPS-API van Resend naar
@@ -88,9 +121,9 @@ verwerkt. Controleer na livegang dat robots/canonical/sitemap de publieke URL ge
 ## Werkwijze
 
 Automatiseringsevaluatie: nieuwe agent niet nuttig; nieuwe skill niet nuttig.
-Deze eenmalige bouw rechtvaardigt geen extra onderhoud. Bij nieuwe wijzigingen
-worden bestaande Sites-tools en lokale build/type-/mailtests gebruikt binnen deze
-projectmap. Er worden geen terugkerende taken of automatische publicaties buiten
+Deze eenmalige hostingovergang rechtvaardigt geen nieuwe agent of skill.
+Bij wijzigingen aan de website worden GitHub/Netlify en lokale build/type-/mailtests
+gebruikt binnen deze projectmap; accountinstellingen vallen alleen binnen expliciet hostingwerk. Er worden geen terugkerende taken of automatische publicaties buiten
 expliciet websitewerk ingesteld. De eigenaar beoordeelt het ontwerp, de selectie
 van foto’s en de uiteindelijke publieke bedrijfsgegevens.
 
@@ -107,6 +140,4 @@ De definitieve website wordt door de eigenaar via Netlify op
 `https://www.schraderfotografie.nl/` geplaatst. Activeer daar indexering en controleer
 de live canonical, robots.txt en sitemap. Verifieer het domein in Google Search
 Console en dien `/sitemap.xml` in. De ChatGPT Sites-preview blijft privé en noindex.
-Let op: de huidige Vinext-build draait als Cloudflare Worker. Netlify heeft een
-passende build-/runtime-aanpassing of statische export met een eigen contactfunctie
-nodig; alleen de huidige Worker-output naar Netlify kopiëren is onvoldoende.
+De aparte Next.js-build en `netlify.toml` verzorgen de Netlify-runtime. De Sites-build blijft beschikbaar voor de private preview.

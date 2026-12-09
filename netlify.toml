@@ -1,0 +1,22 @@
+[build]
+  command = "npm run build:netlify"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  SITE_PUBLIC_URL = "https://www.schraderfotografie.nl"
+
+[context.production.environment]
+  SITE_INDEXABLE = "true"
+
+[context.deploy-preview.environment]
+  SITE_INDEXABLE = "false"
+
+[context.branch-deploy.environment]
+  SITE_INDEXABLE = "false"
+
+[[redirects]]
+  from = "https://schraderfotografie.nl/*"
+  to = "https://www.schraderfotografie.nl/:splat"
+  status = 301
+  force = true
