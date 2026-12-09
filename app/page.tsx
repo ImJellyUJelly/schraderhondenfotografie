@@ -3,15 +3,13 @@ import ContactForm from "./contact-form";
 import { heroPhotos } from "../lib/photos";
 import HeroSlideshow from "../components/hero-slideshow";
 import { siteConfig } from "../lib/site-config";
+import { buildStructuredData } from "../lib/seo.mjs";
 
 export const dynamic = "force-dynamic";
 
 export default function Home() {
   const config = siteConfig();
-  const structuredData = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": "#business", name: "Schräder Fotografie", areaServed: { "@type": "Place", name: "Regio Eindhoven" } },
-    { "@type": "Service", name: "Hondenfotografie in regio Eindhoven", serviceType: "Fotoshoots voor honden en puppy’s", provider: { "@id": "#business" }, areaServed: { "@type": "Place", name: "Regio Eindhoven" } }
-  ] };
+  const structuredData = buildStructuredData(config.publicUrl, heroPhotos);
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     <a className="skip-link" href="#inhoud">Ga naar inhoud</a>
@@ -25,9 +23,9 @@ export default function Home() {
         <div className="hero-action"><a className="button" href="#contact">Vraag een fotoshoot aan</a></div>
       </section>
       <div className="word-strip"><span>Jouw hondje</span><span className="strip-star" aria-hidden="true">✳</span><span>Een blijvende herinnering</span><span className="strip-star" aria-hidden="true">✳</span><span>Dat vertrouwde koppie</span></div>
-      <section className="shoot-section" id="fotoshoot" aria-labelledby="shoot-title"><div className="shoot-inner section-wrap"><div className="shoot-intro"><p className="eyebrow">De fotoshoot</p><h2 id="shoot-title">Alle ruimte om<br /><em>zichzelf te zijn.</em></h2><p>Een fotoshoot voor jouw hond of puppy in regio Eindhoven. Vertel me wie jouw maatje is en wat je voor ogen hebt. Samen stemmen we de locatie, datum en prijs af.</p><a className="text-link" href="#contact">Vertel me over jouw hond</a></div><div className="shoot-details"><article><Sun strokeWidth={1.2} /><div><h3>Een plek die bij jullie past</h3><p>We bespreken waar jouw hond zich prettig voelt.</p></div></article><article><PawPrint strokeWidth={1.2} /><div><h3>Jouw hond als middelpunt</h3><p>Speels, nieuwsgierig of juist een beetje verlegen.</p></div></article><article><Leaf strokeWidth={1.2} /><div><h3>Samen afstemmen</h3><p>Je wensen, de mogelijkheden en de prijs bespreken we vooraf.</p></div></article></div></div></section>
-      <section className="contact section-wrap" id="contact" aria-labelledby="contact-title"><div className="contact-copy"><p className="eyebrow">Laten we kennismaken</p><h2 id="contact-title">Een mooie foto<br />begint met <em>hallo.</em></h2><p>Laat een berichtje achter. Ik mail je terug.</p><span className="location">Schräder Fotografie · Regio Eindhoven</span></div><ContactForm ready={config.mailReady} /></section>
+      <section className="shoot-section" id="fotoshoot" aria-labelledby="shoot-title"><div className="shoot-inner section-wrap"><div className="shoot-intro"><p className="eyebrow">De fotoshoot</p><h2 id="shoot-title">Honden- en puppyfotografie<br /><em>in Eindhoven.</em></h2><p>Een fotoshoot voor jouw hond of puppy in Eindhoven en omgeving. Vertel me wie jouw maatje is en wat je voor ogen hebt. Samen stemmen we de locatie, datum en prijs af.</p><a className="text-link" href="#contact">Vertel me over jouw hond</a></div><div className="shoot-details"><article><Sun strokeWidth={1.2} /><div><h3>Een plek die bij jullie past</h3><p>We bespreken waar jouw hond zich prettig voelt.</p></div></article><article><PawPrint strokeWidth={1.2} /><div><h3>Jouw hond als middelpunt</h3><p>Speels, nieuwsgierig of juist een beetje verlegen.</p></div></article><article><Leaf strokeWidth={1.2} /><div><h3>Samen afstemmen</h3><p>Je wensen, de mogelijkheden en de prijs bespreken we vooraf.</p></div></article></div></div></section>
+      <section className="contact section-wrap" id="contact" aria-labelledby="contact-title"><div className="contact-copy"><p className="eyebrow">Laten we kennismaken</p><h2 id="contact-title">Een mooie foto<br />begint met <em>hallo.</em></h2><p>Laat een berichtje achter. Ik mail je terug.</p><span className="location">Schräder Fotografie · Eindhoven en omgeving</span></div><ContactForm ready={config.mailReady} /></section>
     </main>
-    <footer className="footer"><a className="footer-brand" href="#" aria-label="Schräder Fotografie, begin van de pagina"><span>Schräder<small>FOTOGRAFIE</small></span></a><p>Hondenfotografie met aandacht voor karakter.</p><span>© {new Date().getFullYear()} Schräder Fotografie</span></footer>
+    <footer className="footer"><a className="footer-brand" href="#" aria-label="Schräder Fotografie, begin van de pagina"><span>Schräder<small>FOTOGRAFIE</small></span></a><p>Honden- en puppyfotografie · Eindhoven en omgeving.</p><span>© {new Date().getFullYear()} Schräder Fotografie</span></footer>
   </>;
 }

@@ -56,7 +56,9 @@ inbox voordat dezelfde aanvraag handmatig opnieuw wordt verzonden.
 
 De preview is privé en heeft standaard `noindex, nofollow`; robots.txt blokkeert
 crawlers en de sitemap is nog niet beschikbaar. De pagina heeft Nederlandse HTML,
-een lokale titel en metabeschrijving, Open Graph en Organization/Service JSON-LD.
+een lokale titel en metabeschrijving, Open Graph en Organization/WebSite/WebPage/Service JSON-LD voor honden- en puppyfotografie.
+De sitemap bevat ook beide foto-URL’s; sociale previews gebruiken een echte Baloe-foto.
+Het ontvangstadres blijft buiten alle publieke metadata.
 Zonder bevestigd bedrijfsadres claimen we geen LocalBusiness-rich-resultgegevens.
 
 Voor publieke lancering:
@@ -64,7 +66,8 @@ Voor publieke lancering:
 1. Voeg eigen foto’s en bijbehorende alt-teksten toe.
 2. Koppel het definitieve domein en maak de website publiek toegankelijk.
 3. Activeer mail en controleer ontvangst en beantwoorden.
-4. Stel `SITE_PUBLIC_URL` in op de definitieve HTTPS-origin zonder afsluitende slash.
+4. Stel `SITE_PUBLIC_URL=https://www.schraderfotografie.nl` in als definitieve HTTPS-origin.
+   Gebruik www als primaire host en stuur het domein zonder www hier met een 301-redirect naartoe.
 5. Zet `SITE_INDEXABLE=true`; dit activeert indexeerbare metadata, canonical,
    robots.txt en de sitemap met één URL.
 6. Controleer de publieke pagina in Google Search Console en dien `/sitemap.xml` in.
@@ -90,3 +93,20 @@ worden bestaande Sites-tools en lokale build/type-/mailtests gebruikt binnen dez
 projectmap. Er worden geen terugkerende taken of automatische publicaties buiten
 expliciet websitewerk ingesteld. De eigenaar beoordeelt het ontwerp, de selectie
 van foto’s en de uiteindelijke publieke bedrijfsgegevens.
+
+
+## SEO-controles
+
+`node --test tests/seo.test.mjs` controleert de canonical-origin, de samenhang van
+bedrijfs-, website-, pagina- en dienstgegevens en de sitemap met foto-URL’s.
+De bestaande slogan blijft de enige H1; de fotoshootsectie noemt honden- en
+puppyfotografie en Eindhoven. Alleen bevestigde bedrijfsgegevens worden opgenomen:
+geen verzonnen adres, prijzen, openingstijden of recensies, en geen publiek mailadres.
+
+De definitieve website wordt door de eigenaar via Netlify op
+`https://www.schraderfotografie.nl/` geplaatst. Activeer daar indexering en controleer
+de live canonical, robots.txt en sitemap. Verifieer het domein in Google Search
+Console en dien `/sitemap.xml` in. De ChatGPT Sites-preview blijft privé en noindex.
+Let op: de huidige Vinext-build draait als Cloudflare Worker. Netlify heeft een
+passende build-/runtime-aanpassing of statische export met een eigen contactfunctie
+nodig; alleen de huidige Worker-output naar Netlify kopiëren is onvoldoende.
