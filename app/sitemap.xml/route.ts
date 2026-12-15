@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { siteConfig } from "../../lib/site-config";
 import { heroPhotos } from "../../lib/photos";
 import { buildImageSitemap } from "../../lib/seo.mjs";

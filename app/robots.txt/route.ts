@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { siteConfig } from "../../lib/site-config";
 export function GET() {
   const { indexable, publicUrl } = siteConfig();

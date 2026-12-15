@@ -16,7 +16,9 @@
     "build:netlify": "NETLIFY_BUILD=true next build --webpack",
     "start:netlify": "next start",
     "test": "node --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:pages": "PAGES_BUILD=true next build --webpack && node scripts/verify-pages.mjs",
+    "dev:pages": "next dev"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

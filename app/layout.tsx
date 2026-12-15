@@ -3,7 +3,7 @@ import { siteConfig } from "../lib/site-config";
 import { seo } from "../lib/seo.mjs";
 import { heroPhotos } from "../lib/photos";
 import "./globals.css";
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 export function generateMetadata(): Metadata {
   const { publicUrl, indexable } = siteConfig();
   const images = heroPhotos.filter(photo => photo.src).slice(0, 1).map(photo => ({ url: photo.src, alt: photo.alt }));
